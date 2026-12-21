@@ -32,7 +32,7 @@ const mono = JetBrains_Mono({
 });
 
 const title = `${profile.shortName} — ${profile.role}`;
-const description = `Portfolio of ${profile.name}: ${profile.pitch.replace(/^I /, "a developer who ")}`;
+const description = `Portfolio of ${profile.name}. ${profile.pitch}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

@@ -1,6 +1,5 @@
-import { cn } from "@/lib/utils";
 import Link from "next/link";
-import { projectCaption, tagLabels } from "@/content/projects";
+import { projectNumber, tagLabels } from "@/content/projects";
 import type { Project } from "@/content/schema";
 import { InspectOverlay } from "./InspectOverlay";
 import { ProjectCover } from "./ProjectCover";
@@ -13,38 +12,43 @@ export function ProjectCard({
   project: Project;
   preload?: boolean;
 }) {
+  const [award, ...moreAwards] = project.awards;
+
   return (
+    // The padding gives the hover outline room; the margin cancels it, so the
+    // screenshot still lines up with the page.
     <article
-      data-spotlight
       data-inspect
-      className="group relative flex h-full flex-col gap-5 overflow-hidden rounded-xl border border-line bg-surface p-3 hover:border-line-strong"
+      className="group relative -m-3 flex flex-col gap-5 rounded-xl p-3"
     >
       <ProjectCover
         project={project}
-        sizes="(min-width: 1280px) 400px, (min-width: 768px) 50vw, 100vw"
+        sizes="(min-width: 1280px) 544px, (min-width: 768px) 50vw, 100vw"
         preload={preload}
         morph
-        className="rounded-lg"
       />
-      <div className="flex flex-1 flex-col gap-2.5 px-3 pb-3">
-        <p
-          className={cn(
-            "caption",
-            project.awards.length > 0 ? "text-accent" : "text-faint",
-          )}
-        >
-          {projectCaption(project)}
-        </p>
-        <h2 className="font-display text-2xl font-semibold tracking-tight">
-          <Link
-            href={`/projects/${project.slug}`}
-            className="after:absolute after:inset-0"
-          >
-            {project.title}
-          </Link>
-        </h2>
+      <div className="flex flex-col gap-1.5">
+        <div className="flex items-baseline justify-between gap-4">
+          <h2 className="font-display text-2xl font-semibold tracking-tight">
+            <Link
+              href={`/projects/${project.slug}`}
+              className="after:absolute after:inset-0"
+            >
+              {project.title}
+            </Link>
+          </h2>
+          <span className="caption text-faint">{projectNumber(project)}</span>
+        </div>
         <p className="text-muted">{project.tagline}</p>
-        <p className="mt-auto pt-2 caption text-faint">
+        {award ? (
+          <p className="text-sm text-muted">
+            <span className="font-semibold text-accent">{award.title}</span>
+            {" · "}
+            {award.event}
+            {moreAwards.length > 0 ? ` · +${moreAwards.length} more` : null}
+          </p>
+        ) : null}
+        <p className="mt-1 caption text-faint">
           {project.tags
             .filter((t) => t !== "winner")
             .map((t) => tagLabels[t])

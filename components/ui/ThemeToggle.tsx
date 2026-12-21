@@ -30,7 +30,7 @@ export function ThemeToggle({ className }: { className?: string }) {
       onClick={toggle}
       aria-label={`Switch to ${next} theme`}
       className={cn(
-        "hidden size-11 items-center justify-center rounded-full border border-line-strong text-fg hover:border-fg [.js_&]:inline-flex",
+        "hidden size-11 items-center justify-center rounded-full text-fg hover:bg-fg/8 [.js_&]:inline-flex",
         className,
       )}
     >

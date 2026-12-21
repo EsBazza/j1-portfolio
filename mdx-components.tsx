@@ -4,26 +4,26 @@ import type { MDXComponents } from "mdx/types";
 const components: MDXComponents = {
   h2: (props) => (
     <h2
-      className="mt-14 mb-5 font-display text-title font-bold text-balance first:mt-0"
+      className="mt-14 mb-5 font-display text-title font-semibold text-balance first:mt-0"
       {...props}
     />
   ),
   h3: (props) => (
     <h3 className="mt-8 mb-3 font-display text-xl font-semibold" {...props} />
   ),
-  p: (props) => <p className="my-4 text-muted" {...props} />,
+  p: (props) => <p className="my-4 text-fg/80" {...props} />,
   ul: (props) => (
     <ul className="my-4 flex list-none flex-col gap-3 pl-0" {...props} />
   ),
   ol: (props) => (
     <ol
-      className="my-4 flex list-decimal flex-col gap-3 pl-5 text-muted marker:font-mono marker:text-faint"
+      className="my-4 flex list-decimal flex-col gap-3 pl-5 text-fg/80 marker:font-mono marker:text-faint"
       {...props}
     />
   ),
   li: (props) => (
     <li
-      className="text-muted [ul>&]:relative [ul>&]:pl-6 [ul>&]:before:absolute [ul>&]:before:left-0 [ul>&]:before:font-mono [ul>&]:before:text-faint [ul>&]:before:content-['—']"
+      className="text-fg/80 [ul>&]:relative [ul>&]:pl-6 [ul>&]:before:absolute [ul>&]:before:left-0 [ul>&]:before:font-mono [ul>&]:before:text-faint [ul>&]:before:content-['—']"
       {...props}
     />
   ),

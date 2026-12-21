@@ -14,7 +14,7 @@ export function PaletteButton() {
       type="button"
       onClick={() => window.dispatchEvent(new Event(OPEN_PALETTE_EVENT))}
       aria-keyshortcuts="Control+K Meta+K"
-      className="hidden h-11 items-center gap-2 rounded-full border border-line-strong px-3.5 text-fg hover:border-fg [.js_&]:inline-flex"
+      className="hidden h-11 items-center gap-2 rounded-full px-3.5 text-fg hover:bg-fg/8 [.js_&]:inline-flex"
     >
       <svg
         width="16"

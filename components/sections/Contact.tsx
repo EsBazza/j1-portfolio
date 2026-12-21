@@ -29,11 +29,9 @@ export function Contact() {
       grid
       className="border-t border-line"
     >
-      <div className="grid gap-12 lg:grid-cols-12">
-        <div className="flex flex-col gap-6 lg:col-span-5">
-          <SectionHeading id="contact-title" eyebrow="Contact">
-            Let&apos;s talk
-          </SectionHeading>
+      <div className="grid gap-12 lg:grid-cols-2 lg:gap-0">
+        <div className="flex flex-col gap-6 lg:pr-12">
+          <SectionHeading id="contact-title">Let&apos;s talk</SectionHeading>
           <p className="max-w-[46ch] text-lg text-muted">
             Open to {profile.seeking}. Send a message, or reach me directly.
           </p>
@@ -66,7 +64,7 @@ export function Contact() {
         </div>
         <div
           data-reveal
-          className="rounded-lg border border-line bg-surface p-6 sm:p-8 lg:col-span-7"
+          className="rounded-xl border border-line bg-surface p-5 sm:p-8"
         >
           <ContactForm />
         </div>

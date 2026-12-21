@@ -62,10 +62,8 @@ export function BriefSwitch() {
       onClick={toggle}
       title={brief ? "Show the full page" : "Show the 30-second version"}
       className={cn(
-        "hidden min-h-11 items-center rounded-full border px-4 font-mono text-sm transition-transform duration-200 active:scale-[0.98] motion-reduce:transition-none [.js_&]:inline-flex",
-        brief
-          ? "border-fg bg-fg text-bg"
-          : "border-line-strong text-fg hover:border-fg",
+        "hidden min-h-11 items-center rounded-full px-3.5 font-mono text-sm transition-transform duration-200 active:scale-[0.98] motion-reduce:transition-none [.js_&]:inline-flex",
+        brief ? "bg-fg text-bg" : "text-fg hover:bg-fg/8",
       )}
     >
       30s

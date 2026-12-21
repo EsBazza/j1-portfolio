@@ -31,7 +31,7 @@ export function LiveStatus({
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        "inline-flex min-h-11 min-w-0 items-center gap-2 font-mono text-sm text-muted hover:text-fg",
+        "inline-flex min-h-11 min-w-0 items-center gap-2 caption text-muted hover:text-fg",
         className,
       )}
     >

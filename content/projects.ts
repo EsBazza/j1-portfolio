@@ -2,8 +2,9 @@ import { z } from "zod";
 import { photos } from "./photos";
 import { projectSchema, type Project, type ProjectTag } from "./schema";
 
-// Sources: the build plan's Projects table, the resume, and each repo's README.
-// Nothing here goes beyond those. `role` stays empty until Juno fills it in.
+// Sources: the build plan's Projects table, the resume, each project's source
+// code and live site, and Juno. MapaTunAI, evalUAtion, Reel To You and Astraeya
+// were checked against their code on 2026-12-21. `role` stays empty until Juno fills it in.
 // logMonth orders the build log: each repository's creation month from the
 // GitHub API (read 2026-11-13), or for UACAP the month of its defense.
 export const projects: Project[] = z
@@ -51,6 +52,7 @@ export const projects: Project[] = z
       featured: true,
       order: 1,
       team: true,
+      role: "Lead developer in a team effort: I planned the system architecture and chose the tech stack, then built most of the features, working closely with my teammates throughout.",
       repo: "https://github.com/EsBazza/Proctor.AI",
       live: "https://proctor-ai-sigma.vercel.app",
       cover: {
@@ -67,9 +69,9 @@ export const projects: Project[] = z
       photos: [photos.canYouHackIt],
       title: "MapaTunAI",
       tagline:
-        "Mapping what's real: exposing ghost projects across the Philippines.",
+        "Mapping what's real: public works records checked against the ground.",
       summary:
-        "A civic transparency map that checks every public works project against government records, OTP-verified citizen reports and satellite imagery. An AI audit flags irregularities across more than 240,000 contracts in 18 regions, served by a 26-endpoint API.",
+        "A civic transparency map of more than 269,000 public works contracts. Each project's government record sits beside satellite photos from before and after the work and reports from people nearby, with warning signs marked and AI that explains the record in plain language.",
       awards: [
         {
           title: "Top 3",
@@ -80,34 +82,34 @@ export const projects: Project[] = z
       stack: [
         "Next.js",
         "Prisma",
-        "PostgreSQL (Supabase)",
+        "PostgreSQL (Neon)",
         "Mapbox GL",
         "Gemini",
-        "ESRI Wayback",
-        "Google Street View",
+        "Esri Wayback",
       ],
       tags: ["ai", "fullstack", "winner"],
       featured: true,
       order: 2,
       team: true,
+      role: "Lead developer in a team effort: I planned the system architecture and chose the tech stack, then built most of the features, working closely with my teammates throughout.",
       repo: "https://github.com/EsBazza/MapaTunAI",
       live: "https://mapatunai.vercel.app",
       cover: {
-        src: "/projects/mapatunai/cover.webp",
-        alt: "MapaTunAI landing page: Mapping What's Real — Exposing Ghost Projects Across the Philippines",
+        src: "/projects/mapatunai/home.webp",
+        alt: "MapaTunAI home page: Mapping what's real, with 269,343 public works contracts and an Open the map button",
         width: 1440,
         height: 900,
       },
       screenshots: [
         {
-          src: "/projects/mapatunai/map.webp",
-          alt: "The national map: clustered public works projects across the Philippines on satellite imagery, with region filters and search",
+          src: "/projects/mapatunai/national-map.webp",
+          alt: "The national map: public works projects across the Philippines grouped into clusters, with search, region and warning-sign filters",
           width: 1440,
           height: 900,
         },
         {
-          src: "/projects/mapatunai/contractors.webp",
-          alt: "The contractor accountability registry: contractors ranked by award value, with completion rates and overdue flags",
+          src: "/projects/mapatunai/contractor-list.webp",
+          alt: "The contractor list, ranked by money won, with project counts, average work done and cancelled contracts",
           width: 1440,
           height: 900,
         },
@@ -141,6 +143,7 @@ export const projects: Project[] = z
       featured: true,
       order: 3,
       team: true,
+      role: "Lead developer in a team effort: I planned the system architecture and chose the tech stack, then built most of the features, working closely with my teammates throughout.",
       repo: "https://github.com/EsBazza/HeriTech-WebApp",
       live: "https://heritech-demo.vercel.app",
       cover: {
@@ -194,14 +197,22 @@ export const projects: Project[] = z
       logMonth: "2026-07",
       title: "evalUAtion",
       tagline:
-        "Anonymous, encrypted faculty evaluations for the University of the Assumption.",
+        "Anonymous faculty evaluations for the University of the Assumption.",
       summary:
-        "A university evaluation portal with UA sign-in and four access tiers. Responses are encrypted and anonymous, admin actions go to an encrypted audit log, and AI turns written feedback into summaries.",
-      stack: ["Next.js", "Prisma", "PostgreSQL", "NextAuth", "Gemini"],
+        "A university evaluation portal with UA sign-in and four access tiers. Answers are stored apart from who submitted them, admin actions go to an encrypted audit log, and AI turns written feedback into summaries.",
+      stack: [
+        "Next.js",
+        "Prisma",
+        "PostgreSQL (Neon)",
+        "NextAuth",
+        "DeepSeek",
+        "Gemini",
+      ],
       tags: ["ai", "fullstack"],
       featured: true,
       order: 4,
-      team: false,
+      team: true,
+      role: "Lead developer in a team effort: I planned the system architecture and chose the tech stack, then built most of the features, working closely with my teammates throughout.",
       repo: "https://github.com/EsBazza/evalUAtion",
       live: "https://eval-ua-te.vercel.app",
       cover: {
@@ -210,6 +221,49 @@ export const projects: Project[] = z
         width: 1440,
         height: 900,
       },
+      year: 2026,
+    },
+    {
+      slug: "astraeya",
+      logMonth: "2026-11",
+      title: "Astraeya",
+      tagline: "Watch how real space photos were taken, replayed in 3D.",
+      summary:
+        "A 3D replay of how real space photos were taken. Pick a picture from DSCOVR, Hubble or James Webb, see where the spacecraft was and what it was pointing at, then land on the real photo. It also tracks Hubble live and has a sky quiz.",
+      stack: [
+        "Three.js",
+        "JavaScript",
+        "Vite",
+        "GSAP",
+        "satellite.js",
+        "Vercel",
+      ],
+      tags: ["frontend"],
+      featured: true,
+      order: 5,
+      team: false,
+      repo: "https://github.com/EsBazza/Astraea",
+      live: "https://project-astraeya.vercel.app",
+      cover: {
+        src: "/projects/astraeya/cover.webp",
+        alt: "Astraeya mid-replay: a 3D Hubble Space Telescope above Earth, turning toward the Pillars of Creation, beside a gallery of Hubble pictures",
+        width: 1440,
+        height: 900,
+      },
+      screenshots: [
+        {
+          src: "/projects/astraeya/start.webp",
+          alt: "The start screen: Earth lit as it is right now, beside a day of DSCOVR photos",
+          width: 1440,
+          height: 900,
+        },
+        {
+          src: "/projects/astraeya/reveal.webp",
+          alt: "The end of a replay: the Pillars of Creation placed on the sky, with the time, instrument and picture credit (NASA, ESA/Hubble and the Hubble Heritage Team)",
+          width: 1440,
+          height: 900,
+        },
+      ],
       year: 2026,
     },
     {
@@ -223,7 +277,7 @@ export const projects: Project[] = z
       stack: ["Next.js", "Supabase", "Prisma", "Clerk", "Upstash Redis"],
       tags: ["fullstack"],
       featured: false,
-      order: 5,
+      order: 6,
       team: true,
       repo: "https://github.com/AaronPublic/Raite_Website",
       // Screenshot from Juno, 2026-11-10.
@@ -248,7 +302,7 @@ export const projects: Project[] = z
       stack: [],
       tags: ["fullstack"],
       featured: false,
-      order: 6,
+      order: 7,
       team: true,
       photos: [photos.uacapDefense],
       // Screenshot from Juno, 2026-11-10.
@@ -269,7 +323,7 @@ export const projects: Project[] = z
       stack: ["Next.js", "Tailwind CSS", "TMDB API", "ArtPlayer.js", "hls.js"],
       tags: ["frontend"],
       featured: false,
-      order: 7,
+      order: 8,
       team: false,
       repo: "https://github.com/EsBazza/j1-movies",
       live: "https://j1-movies.vercel.app",
@@ -292,7 +346,7 @@ export const projects: Project[] = z
       stack: ["React", "TypeScript", "Vite", "Fabric.js", "Gemini API"],
       tags: ["ai", "frontend"],
       featured: false,
-      order: 8,
+      order: 9,
       team: false,
       repo: "https://github.com/EsBazza/PixelForge",
       live: "https://pixel-forge-flax.vercel.app",
@@ -308,19 +362,19 @@ export const projects: Project[] = z
       slug: "reel-to-you",
       logMonth: "2026-06",
       title: "Reel To You",
-      tagline: "A movie-quote time capsule.",
+      tagline: "Say it with a movie line.",
       summary:
-        "A time capsule of movie quotes, addressed to someone and public forever. Pick a film and a line, add a dedication and a name; anyone can search a name to read what was left for it. No accounts, with moderation built in from day one.",
-      stack: ["Next.js", "Supabase", "TMDB", "Upstash Redis"],
+        "Pick a movie line and a scene, and address it to someone; they find it by searching their name. No accounts: senders get a private delete link, and anyone named in a letter can hide it.",
+      stack: ["Next.js", "PostgreSQL (Neon)", "TMDB", "KLIPY"],
       tags: ["fullstack"],
       featured: false,
-      order: 9,
+      order: 10,
       team: false,
       repo: "https://github.com/EsBazza/reeltoyou",
       live: "https://reeltoyou.vercel.app",
       cover: {
-        src: "/projects/reel-to-you/cover.webp",
-        alt: 'Reel To You home page: "A time capsule of movie quotes. Addressed to someone. Public forever." with Send a moment and Find a name',
+        src: "/projects/reel-to-you/home.webp",
+        alt: "Reel To You home page: Say it with a movie line, with a movie search and suggestions such as I love you and Thank you",
         width: 1440,
         height: 900,
       },
@@ -354,9 +408,14 @@ export function isProjectFilter(value: unknown): value is ProjectFilter {
   return projectFilters.some((f) => f.value === value);
 }
 
+/** "01" for project 1. */
+export function projectNumber(project: Project) {
+  return String(project.order).padStart(2, "0");
+}
+
 /** "PROJECT 01 · HACKATHON WINNER · RAITE 2026"-style caption. */
 export function projectCaption(project: Project) {
-  const number = `Project ${String(project.order).padStart(2, "0")}`;
+  const number = `Project ${projectNumber(project)}`;
   const award = project.awards[0];
   if (award) return `${number} · ${award.title} · ${award.event}`;
   if (project.context) return `${number} · ${project.context}`;

@@ -17,21 +17,12 @@ export function Footer() {
 
   return (
     <footer className="overflow-hidden border-t border-line print:hidden">
-      {/* Giant wordmark; the motion layer reveals it letter by letter. */}
-      <Container aria-hidden="true" className="pt-12">
-        <p
-          data-split-chars
-          className="font-display text-[clamp(5rem,24vw,22rem)] leading-[0.8] font-semibold tracking-[-0.06em] text-line-strong select-none"
-        >
-          {profile.brand}
-        </p>
-      </Container>
-      <Container className="flex flex-col gap-8 py-12 md:flex-row md:items-end md:justify-between">
-        <div className="flex flex-col gap-3">
-          <p className="font-display text-2xl font-semibold">{profile.name}</p>
+      <Container className="flex flex-wrap items-center justify-between gap-6 py-10">
+        <div className="flex flex-col gap-1">
+          <p className="font-display text-xl font-semibold">{profile.name}</p>
           <p className="caption text-faint">Last updated {lastUpdated}</p>
         </div>
-        <ul className="flex gap-2">
+        <ul className="-mx-3 flex">
           {socials.map(({ label, href, Icon }) => (
             <li key={label}>
               <a
@@ -40,13 +31,33 @@ export function Footer() {
                 {...(href.startsWith("http")
                   ? { target: "_blank", rel: "noopener noreferrer" }
                   : {})}
-                className="flex size-11 items-center justify-center rounded-full border border-line-strong text-fg hover:border-fg"
+                className="flex size-11 items-center justify-center rounded-full text-fg hover:bg-fg/8"
               >
                 <Icon width={18} height={18} />
               </a>
             </li>
           ))}
         </ul>
+      </Container>
+      {/* The wordmark spans the container and stands on the page's bottom edge;
+          the motion layer reveals it letter by letter. */}
+      <Container aria-hidden="true">
+        <div className="@container">
+          <p
+            data-split-chars
+            className="h-[0.75em] overflow-hidden font-display text-[40cqi] leading-[0.8] font-semibold tracking-[-0.06em] whitespace-nowrap text-line select-none"
+          >
+            {/* Letters are drawn as generated content: this is decoration, and
+                the name above is the readable text. */}
+            {[...profile.brand].map((char, i) => (
+              <span
+                key={i}
+                data-char={char}
+                className="inline-block whitespace-pre before:content-[attr(data-char)]"
+              />
+            ))}
+          </p>
+        </div>
       </Container>
     </footer>
   );

@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { certifications } from "@/content/certifications";
 import { experience } from "@/content/experience";
 import { profile } from "@/content/profile";
-import { projects } from "@/content/projects";
+import { resumeFeatured, resumeOther } from "@/content/resume";
 import { skills } from "@/content/skills";
 import { Container } from "@/components/ui/Container";
 import { Download } from "@/components/ui/Icons";
@@ -105,7 +105,7 @@ export default function ResumePage() {
       </ResumeSection>
 
       <ResumeSection title="Projects & hackathons">
-        {projects.map((p) => (
+        {resumeFeatured.map(({ project: p, points }) => (
           <div
             key={p.slug}
             className="flex flex-col gap-1 print:break-inside-avoid"
@@ -121,15 +121,37 @@ export default function ResumePage() {
                 {p.awards.map((a) => `${a.title}, ${a.event}`).join(" · ")}
               </p>
             ) : null}
-            {p.context ? (
-              <p className="text-sm text-muted">{p.context}</p>
-            ) : null}
-            <p className="text-sm text-muted">{p.summary}</p>
+            <ul className="flex list-disc flex-col gap-1 pl-5 text-sm text-muted">
+              {points.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+            {p.role ? (
+              <p className="text-sm text-muted">
+                <span className="text-fg">My role:</span> {p.role}
+              </p>
+            ) : (
+              <p className="text-sm text-muted">
+                <span className="caption text-accent">To do</span> My role on
+                this {p.team ? "team " : ""}project, to be added by Juno.
+              </p>
+            )}
             {p.stack.length > 0 ? (
               <p className="caption text-faint">{p.stack.join(" · ")}</p>
             ) : null}
           </div>
         ))}
+        <p className="text-sm text-muted">
+          <span className="font-semibold text-fg">Other projects:</span>{" "}
+          {resumeOther.map((p, i) => (
+            <span key={p.slug}>
+              {i > 0 ? " · " : null}
+              <a href={`/projects/${p.slug}`} className="hover:underline">
+                {p.title}
+              </a>
+            </span>
+          ))}
+        </p>
       </ResumeSection>
 
       <ResumeSection title="Experience">

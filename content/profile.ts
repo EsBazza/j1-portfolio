@@ -21,7 +21,7 @@ export const profile = profileSchema.parse({
     },
   },
   about: [
-    "I'm a BSIT student at the University of the Assumption and a President's Lister. I build full-stack web apps, from an AI exam platform to a public-works transparency map. This year I won the RAITE 2026 Hackathon, placed 1st Runner-Up at EDUtech Asia 2026 in Singapore, and finished Top 3 at Can You HackIT.",
+    "I'm a BSIT student at the University of the Assumption and a President's Lister. I build full-stack web apps, from an AI exam platform to a public-works transparency map. In 2026 I won the RAITE 2026 Hackathon, placed 1st Runner-Up at EDUtech Asia 2026 in Singapore, and finished Top 3 at Can You HackIT.",
   ],
   education: {
     school: "University of the Assumption",

@@ -18,23 +18,14 @@ export function BrowserFrame({
         className,
       )}
     >
-      <div className="flex items-center gap-1.5 border-b border-line px-4 py-3">
-        <span
-          aria-hidden="true"
-          className="size-2 rounded-full bg-line-strong"
-        />
-        <span
-          aria-hidden="true"
-          className="size-2 rounded-full bg-line-strong"
-        />
-        <span
-          aria-hidden="true"
-          className="size-2 rounded-full bg-line-strong"
-        />
+      <div className="flex items-center gap-1.5 border-b border-line px-4 py-2.5">
+        <span aria-hidden="true" className="size-2 rounded-full bg-line" />
+        <span aria-hidden="true" className="size-2 rounded-full bg-line" />
+        <span aria-hidden="true" className="size-2 rounded-full bg-line" />
         {url ? (
           <span
             translate="no"
-            className="ml-3 min-w-0 truncate font-mono text-[0.6875rem] text-faint"
+            className="ml-3 min-w-0 truncate font-mono text-xs text-faint"
           >
             {url}
           </span>

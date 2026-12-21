@@ -7,8 +7,8 @@ import { getProject, projectCaption, projects } from "@/content/projects";
 import { BackLink } from "@/components/layout/BackLink";
 import { Container } from "@/components/ui/Container";
 import { ArrowLeft, ArrowRight } from "@/components/ui/Icons";
-import { Tag } from "@/components/ui/Tag";
 import { BrowserFrame } from "@/components/ui/BrowserFrame";
+import { AwardStamps } from "@/components/projects/AwardStamps";
 import { ProjectCover } from "@/components/projects/ProjectCover";
 import { ProjectLinks } from "@/components/projects/ProjectLinks";
 import { StackTags } from "@/components/projects/StackTags";
@@ -96,7 +96,7 @@ export default async function CaseStudyPage({
               My role
             </h2>
             {project.role ? (
-              <p className="text-muted">{project.role}</p>
+              <p className="text-fg/80">{project.role}</p>
             ) : (
               <div className="rounded-lg border border-dashed border-accent p-5">
                 <p className="caption text-accent">To do</p>
@@ -116,20 +116,14 @@ export default async function CaseStudyPage({
               >
                 Results
               </h2>
-              <ul className="flex flex-col gap-3">
-                {project.awards.map((award) => (
-                  <li
-                    key={award.title}
-                    className="flex flex-wrap items-baseline gap-x-3 gap-y-1"
-                  >
-                    <Tag tone="award">{award.title}</Tag>
-                    <span className="text-muted">{award.event}</span>
-                  </li>
-                ))}
-                {project.context ? (
-                  <li className="text-muted">{project.context}</li>
+              <div className="flex flex-col gap-4">
+                {project.awards.length > 0 ? (
+                  <AwardStamps project={project} />
                 ) : null}
-              </ul>
+                {project.context ? (
+                  <p className="text-fg/80">{project.context}</p>
+                ) : null}
+              </div>
             </section>
           ) : null}
         </div>
@@ -219,7 +213,7 @@ export default async function CaseStudyPage({
               <span className="inline-flex items-center gap-2 caption text-faint">
                 <ArrowLeft /> Previous
               </span>
-              <span className="font-display text-xl font-semibold group-hover:underline">
+              <span className="font-display text-title font-semibold group-hover:underline">
                 {prev.title}
               </span>
             </Link>
@@ -234,7 +228,7 @@ export default async function CaseStudyPage({
               <span className="inline-flex items-center gap-2 caption text-faint">
                 Next <ArrowRight />
               </span>
-              <span className="font-display text-xl font-semibold group-hover:underline">
+              <span className="font-display text-title font-semibold group-hover:underline">
                 {next.title}
               </span>
             </Link>

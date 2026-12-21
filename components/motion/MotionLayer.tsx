@@ -54,7 +54,7 @@ function isPageChangeClick(event: MouseEvent) {
 
 /**
  * App-wide motion, mounted once in the root layout and loaded after the page
- * is interactive: header shrink, card spotlight and Lenis smooth scrolling.
+ * is interactive: header shrink, card inspect sizes and Lenis smooth scrolling.
  * Per-page effects live in PageMotion. Without JavaScript none of this runs
  * and every page stays fully readable.
  */
@@ -77,21 +77,11 @@ export function MotionLayer() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Cards: a soft spotlight that follows the cursor (one shared listener).
+  // Inspect overlay: show the hovered card's real size, like DevTools.
   useEffect(() => {
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
       return;
     }
-    const onMove = (e: PointerEvent) => {
-      const card = (e.target as Element | null)?.closest?.<HTMLElement>(
-        "[data-spotlight]",
-      );
-      if (!card) return;
-      const r = card.getBoundingClientRect();
-      card.style.setProperty("--sx", `${e.clientX - r.left}px`);
-      card.style.setProperty("--sy", `${e.clientY - r.top}px`);
-    };
-    // Inspect overlay: show the hovered card's real size, like DevTools.
     const onOver = (e: PointerEvent) => {
       const card = (e.target as Element | null)?.closest?.<HTMLElement>(
         "[data-inspect]",
@@ -101,12 +91,8 @@ export function MotionLayer() {
       const r = card.getBoundingClientRect();
       size.textContent = `${Math.round(r.width)} × ${Math.round(r.height)}`;
     };
-    document.addEventListener("pointermove", onMove, { passive: true });
     document.addEventListener("pointerover", onOver, { passive: true });
-    return () => {
-      document.removeEventListener("pointermove", onMove);
-      document.removeEventListener("pointerover", onOver);
-    };
+    return () => document.removeEventListener("pointerover", onOver);
   }, []);
 
   // Smooth scrolling with Lenis, driven by GSAP's ticker. Off for reduced motion.
