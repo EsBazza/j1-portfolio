@@ -4,7 +4,7 @@ import { projectSchema, type Project, type ProjectTag } from "./schema";
 
 // Sources: the build plan's Projects table, the resume, each project's source
 // code and live site, and Juno. MapaTunAI, evalUAtion, Reel To You and Astraeya
-// were checked against their code on 2026-12-21. `role` stays empty until Juno fills it in.
+// were checked against their code on 2026-12-21. `role` is what Juno said (2026-11-24 and 2026-12-21).
 // logMonth orders the build log: each repository's creation month from the
 // GitHub API (read 2026-11-13), or for UACAP the month of its defense.
 export const projects: Project[] = z
@@ -242,6 +242,7 @@ export const projects: Project[] = z
       featured: true,
       order: 5,
       team: false,
+      role: "Main developer. This is my personal project.",
       repo: "https://github.com/EsBazza/Astraea",
       live: "https://project-astraeya.vercel.app",
       cover: {
@@ -279,6 +280,7 @@ export const projects: Project[] = z
       featured: false,
       order: 6,
       team: true,
+      role: "Main developer in a group project, working together with my teammates.",
       repo: "https://github.com/AaronPublic/Raite_Website",
       // Screenshot from Juno, 2026-11-10.
       cover: {
@@ -304,6 +306,7 @@ export const projects: Project[] = z
       featured: false,
       order: 7,
       team: true,
+      role: "Main developer in a group project: our BSIT capstone, working together with my teammates.",
       photos: [photos.uacapDefense],
       // Screenshot from Juno, 2026-11-10.
       cover: {
@@ -325,6 +328,7 @@ export const projects: Project[] = z
       featured: false,
       order: 8,
       team: false,
+      role: "Main developer. This is my personal project.",
       repo: "https://github.com/EsBazza/j1-movies",
       live: "https://j1-movies.vercel.app",
       cover: {
@@ -348,6 +352,7 @@ export const projects: Project[] = z
       featured: false,
       order: 9,
       team: false,
+      role: "Main developer. This is my personal project.",
       repo: "https://github.com/EsBazza/PixelForge",
       live: "https://pixel-forge-flax.vercel.app",
       cover: {
@@ -370,6 +375,7 @@ export const projects: Project[] = z
       featured: false,
       order: 10,
       team: false,
+      role: "Main developer. This is my personal project.",
       repo: "https://github.com/EsBazza/reeltoyou",
       live: "https://reeltoyou.vercel.app",
       cover: {
