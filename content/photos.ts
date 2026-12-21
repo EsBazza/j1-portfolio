@@ -7,8 +7,8 @@ export const photos = {
   portrait: imageSchema.parse({
     src: "/profile/juno-portrait.webp",
     alt: "Portrait of Juno Alonzo in a dark suit and tie",
-    width: 483,
-    height: 452,
+    width: 1080,
+    height: 1011,
   }),
   // UACAP capstone defense, 10 November 2026: photo from Juno, 2026-11-13.
   uacapDefense: imageSchema.parse({
@@ -32,8 +32,8 @@ export const photos = {
   raiteRegistration: imageSchema.parse({
     src: "/events/raite-2026-registration-portal.webp",
     alt: "University of the Assumption student developers recognised on stage at RAITE 2026, Pampanga State University, for building the registration portal",
-    width: 480,
-    height: 640,
+    width: 960,
+    height: 1280,
   }),
   // RAITE 2026 hackathon: from Juno's LinkedIn post of 2026-10-03.
   raiteChampionStage: imageSchema.parse({
