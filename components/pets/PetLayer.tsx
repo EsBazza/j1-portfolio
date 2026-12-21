@@ -4,8 +4,9 @@ import { useEffect } from "react";
 import { isPetId, nextPet, PETS, type PetId } from "@/lib/pets";
 import { PET_STORAGE_KEY } from "@/lib/theme";
 import type { PetEngine } from "./pet-engine";
+import type { GameSign } from "./pet-game";
 
-export type PetCommand = "toggle" | "switch" | "treat";
+export type PetCommand = "toggle" | "switch" | "treat" | "play";
 const PET_EVENT = "pet:command";
 
 /** Lets other parts of the site (the command palette) talk to the pet. */
@@ -26,10 +27,11 @@ const currentPet = (): PetId => {
  * The hero pet's controller. The pet sleeps on the D of "J1 Dev." (PetBed,
  * server-rendered). Hovering or clicking it wakes it; D (or the palette)
  * wakes it or sends it back to bed; the dot in "J1 Dev." switches pets. The
- * engine is only downloaded when the pet first wakes. With reduced motion the
- * pet stays asleep and clicking it opens its card.
+ * engine is only downloaded when the pet first wakes, and the game only when
+ * someone plays it. With reduced motion the pet stays asleep and clicking it
+ * opens its card.
  */
-export function PetLayer() {
+export function PetLayer({ signs }: { signs: GameSign[] }) {
   useEffect(() => {
     const html = document.documentElement;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
@@ -41,26 +43,47 @@ export function PetLayer() {
 
     const load = () => import("./pet-engine");
 
+    // The pet leaves the page while it is in the game, then comes back.
+    let playing = false;
+    const play = async () => {
+      if (playing) return;
+      playing = true;
+      engine?.setAway(true);
+      const { openGame } = await import("./pet-game");
+      openGame({
+        pet: PETS[currentPet()],
+        signs,
+        reduced: reduced.matches,
+        onClose: (best) => {
+          playing = false;
+          engine?.setAway(false, best);
+        },
+      });
+    };
+
     const wake = async () => {
       if (engine || loading) return;
       loading = true;
-      const mod = await load();
-      loading = false;
-      if (engine) return;
       if (reduced.matches) {
-        const el = bed();
-        mod.openCard({
+        const { openCard } = await import("./pet-card");
+        loading = false;
+        openCard({
           pet: PETS[currentPet()],
-          from: el?.getBoundingClientRect() ?? null,
+          from: bed()?.getBoundingClientRect() ?? null,
           reduced: true,
+          onPlay: () => void play(),
         });
         return;
       }
+      const mod = await load();
+      loading = false;
+      if (engine) return;
       html.dataset.petAwake = "";
       engine = mod.mountPet({
         pet: PETS[currentPet()],
         bed,
         pointer,
+        onPlay: () => void play(),
         onBedded: () => {
           engine = null;
           delete html.dataset.petAwake;
@@ -131,6 +154,7 @@ export function PetLayer() {
       if (command === "toggle") toggle();
       else if (command === "switch") switchPet();
       else if (command === "treat") void treat();
+      else if (command === "play") void play();
     };
 
     window.addEventListener("pointermove", onPointer, { passive: true });
@@ -146,7 +170,7 @@ export function PetLayer() {
       engine?.destroy();
       delete html.dataset.petAwake;
     };
-  }, []);
+  }, [signs]);
 
   return null;
 }

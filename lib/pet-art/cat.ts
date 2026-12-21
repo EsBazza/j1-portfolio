@@ -35,6 +35,7 @@ const WHITE: Tones = { L: "w", M: "w", S: "W" };
 const FAR_WHITE: Tones = { L: "W", M: "W", S: "W" };
 const TIP: Tones = { L: "d", M: "d", S: "d" };
 const DARK: Tones = { L: "k", M: "k", S: "k" };
+const TAIL: Tones = { L: "L", M: "L", S: "b" };
 const SEAM = { L: "s", b: "s", w: "W" } as const;
 
 type Eyes = "open" | "closed" | "happy" | "wide" | "squint";
@@ -340,6 +341,96 @@ function curl(breath: number): Shape[] {
   ];
 }
 
+type BackOpts = {
+  /** Hind leg lengths, left and right: short is lifted, long is planted. */
+  legs?: readonly [number, number];
+  /** Swings the legs outwards, radians. */
+  splay?: number;
+  bob?: number;
+  /** Tail sway, radians. */
+  sway?: number;
+};
+
+const backHead = (y: number): Shape[] => [
+  polygon(
+    [
+      [11, y - 1.6],
+      [15, y - 4],
+      [11.4, y - 7.6],
+    ],
+    FUR,
+  ),
+  polygon(
+    [
+      [21, y - 1.6],
+      [17, y - 4],
+      [20.6, y - 7.6],
+    ],
+    FUR,
+  ),
+  ellipse(16, y, 5.6, 4.8, FUR),
+  stripes([
+    [15.5, y - 4],
+    [15.5, y - 3],
+    [13, y - 3],
+    [18, y - 3],
+  ]),
+];
+
+/** The tail with a dark edge, so it reads against the back. */
+function backTail(
+  x: number,
+  y: number,
+  angles: readonly [number, number],
+  l1: number,
+  l2: number,
+): Shape[] {
+  const mid = limbEnd(x, y, angles[0], l1);
+  return [
+    limb(x, y, angles[0], l1, 1.9, TIP),
+    limb(mid.x, mid.y, angles[1], l2, 1.9, TIP),
+    limb(x, y, angles[0], l1, 1, TAIL),
+    limb(mid.x, mid.y, angles[1], l2 - 1.4, 1, TAIL),
+  ];
+}
+
+/** Seen from behind, running into the screen (the game). */
+function back(o: BackOpts = {}): Shape[] {
+  const [l, r] = o.legs ?? [5, 5];
+  const b = o.bob ?? 0;
+  const splay = o.splay ?? 0;
+  const sway = o.sway ?? 0;
+  return [
+    ...leg(13.8, 18 + b, -0.1, 5, false),
+    ...leg(18.2, 18 + b, 0.1, 5, false),
+    ...backHead(8.4 + b),
+    ellipse(16, 16.4 + b, 5.6, 5.4, FUR),
+    stripes([
+      [12.5, 14 + b],
+      [13.5, 14 + b],
+      [18.5, 14 + b],
+      [19.5, 14 + b],
+      [12.5, 16.4 + b],
+      [13.5, 16.4 + b],
+      [18.5, 16.4 + b],
+      [19.5, 16.4 + b],
+    ]),
+    ...leg(12.8, 18.6 + b, -splay, l, true),
+    ...leg(19.2, 18.6 + b, splay, r, true),
+    ...backTail(16, 18.4 + b, [Math.PI + sway, Math.PI - sway * 1.4], 5.4, 4.6),
+  ];
+}
+
+function backSlide(): Shape[] {
+  return [
+    ...leg(11.4, 20.8, -1.3, 4.8, true),
+    ...leg(20.6, 20.8, 1.3, 4.8, true),
+    ...backHead(17),
+    ellipse(16, 21.2, 6.6, 3.4, FUR),
+    ...backTail(16, 21.4, [Math.PI - 1, Math.PI - 1.3], 4, 3.6),
+  ];
+}
+
 // --------------------------------------------------------------- frames
 
 const RUN = [
@@ -457,6 +548,42 @@ export const CAT_POSES = {
   refuse: () =>
     sit({ tail: [-1.5, -2.3], head: { eyes: "closed", tilt: -0.35 } }),
   purr: () => sit({ tail: [-1.5, -1.8], head: { eyes: "happy", ear: 0.1 } }),
+  fall: () =>
+    stand({
+      legs: [-0.5, -0.3, 0.3, 0.5],
+      legLen: 6.4,
+      bob: -1,
+      tail: [-2.9, -3.2],
+      head: { eyes: "wide", ear: 0.3 },
+    }),
+  dangle1: () =>
+    stand({
+      legs: [0.12, -0.12, 0.12, -0.12],
+      legLen: 7,
+      bob: -1.4,
+      tail: [-0.7, -0.3],
+      head: { eyes: "squint", ear: 0.4 },
+    }),
+  dangle2: () =>
+    stand({
+      legs: [-0.15, 0.15, -0.15, 0.15],
+      legLen: 7,
+      bob: -1.4,
+      tail: [-0.9, -0.7],
+      head: { eyes: "squint", ear: 0.4 },
+    }),
+  peek: () =>
+    stand({
+      front: 1.2,
+      tail: [-2.4, -2.9],
+      head: { dx: 1.6, dy: 4.2, tilt: 0.45, eyes: "wide" },
+    }),
+  back1: () => back({ legs: [5.4, 2.6], sway: 0.45 }),
+  back2: () => back({ legs: [4, 4], bob: -1, sway: 0.2 }),
+  back3: () => back({ legs: [2.6, 5.4], sway: -0.45 }),
+  back4: () => back({ legs: [4, 4], bob: -1, sway: -0.2 }),
+  backJump: () => back({ legs: [3.6, 3.6], splay: 0.6, bob: -1.4, sway: 0.3 }),
+  backSlide: () => backSlide(),
 } satisfies Record<string, () => Shape[]>;
 
 export type CatFrameName = keyof typeof CAT_POSES;
