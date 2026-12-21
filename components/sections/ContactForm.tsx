@@ -16,35 +16,37 @@ export function ContactForm() {
 
   return (
     <form action={action} noValidate className="flex flex-col gap-5">
-      <Field id="name" label="Name" error={errors.name}>
-        <input
-          id="name"
-          name="name"
-          type="text"
-          autoComplete="name"
-          required
-          maxLength={100}
-          defaultValue={state.values?.name}
-          aria-invalid={errors.name ? true : undefined}
-          aria-describedby={errors.name ? "name-error" : undefined}
-          className={cn(inputClass, "min-h-11")}
-        />
-      </Field>
-      <Field id="email" label="Email" error={errors.email}>
-        <input
-          id="email"
-          name="email"
-          type="email"
-          autoComplete="email"
-          spellCheck={false}
-          required
-          placeholder="you@company.com"
-          defaultValue={state.values?.email}
-          aria-invalid={errors.email ? true : undefined}
-          aria-describedby={errors.email ? "email-error" : undefined}
-          className={cn(inputClass, "min-h-11")}
-        />
-      </Field>
+      <div className="grid gap-5 sm:grid-cols-2">
+        <Field id="name" label="Name" error={errors.name}>
+          <input
+            id="name"
+            name="name"
+            type="text"
+            autoComplete="name"
+            required
+            maxLength={100}
+            defaultValue={state.values?.name}
+            aria-invalid={errors.name ? true : undefined}
+            aria-describedby={errors.name ? "name-error" : undefined}
+            className={cn(inputClass, "min-h-11")}
+          />
+        </Field>
+        <Field id="email" label="Email" error={errors.email}>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            spellCheck={false}
+            required
+            placeholder="you@company.com"
+            defaultValue={state.values?.email}
+            aria-invalid={errors.email ? true : undefined}
+            aria-describedby={errors.email ? "email-error" : undefined}
+            className={cn(inputClass, "min-h-11")}
+          />
+        </Field>
+      </div>
       <Field id="message" label="Message" error={errors.message}>
         <textarea
           id="message"
@@ -107,7 +109,7 @@ function Field({
 }) {
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={id} className="caption text-muted">
+      <label htmlFor={id} className="text-sm font-medium">
         {label}
       </label>
       {children}

@@ -8,7 +8,7 @@ export type PaletteAction =
   | { type: "download"; href: string }
   | { type: "copy"; text: string; done: string }
   | { type: "theme" }
-  | { type: "pet"; command: "toggle" | "switch" | "treat" };
+  | { type: "pet"; command: "toggle" | "switch" | "treat" | "play" };
 
 export type PaletteItem = {
   id: string;
@@ -125,6 +125,13 @@ export function paletteItems(): PaletteItem[] {
       label: "Give the pet a treat",
       keywords: "dog cat snack food",
       action: { type: "pet", command: "treat" },
+    },
+    {
+      id: "pet-play",
+      group: "Actions",
+      label: "Play the pet's game",
+      keywords: "dog cat byte pixel run runner arcade fun",
+      action: { type: "pet", command: "play" },
     },
   ];
 

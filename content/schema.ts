@@ -109,11 +109,13 @@ export const hackathonSchema = z.object({
   source: z.object({ label: z.string().min(1), href: z.url() }).optional(),
 });
 
-/** The "New" line above the hero title, linking to the latest result. */
+/** The hero's "New" line, linking to the latest result. */
 export const announcementSchema = z.object({
   label: z.string().min(1),
   text: z.string().min(1),
   href: z.string().startsWith("/"),
+  /** Shown beside the hero title, with the line as its caption. */
+  photo: imageSchema,
 });
 
 export const skillGroupSchema = z.object({

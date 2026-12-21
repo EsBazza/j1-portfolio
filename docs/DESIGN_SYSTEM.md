@@ -24,11 +24,13 @@ Visual direction canvas (Claude Design, private to the owner): https://claude.ai
 | `accent`      | `#F2A93B`      | `#A6560A` | Awards and calls to action only |
 | `on-accent`   | `#0D0D0B`      | `#FFFFFF` | Text on accent (9.7 / 5.3 : 1)  |
 
-- **Type:** Bricolage Grotesque (display, opsz axis), Geist (body, 16/1.6), JetBrains Mono (`caption` utility: 12px, sentence case). Scale utilities: `text-hero`, `text-display`, `text-title`, `text-stat`, `text-label`.
-- **Space:** 4px base (Tailwind default). 12 columns, page margin 16 / 32 / 80px, max width 1280px (`Container`), section rhythm 80px phone / 128px desktop (`Section`).
+- **Type:** Bricolage Grotesque (display, opsz axis), Geist (body, 16/1.6), JetBrains Mono (`caption` utility: 13px, sentence case). Scale utilities: `text-hero`, `text-display`, `text-title`, `text-stat`, `text-label`.
+- **Space:** 4px base (Tailwind default). Page margin 16 / 32 / 80px, max width 1280px (`Container`), section rhythm 80px phone / 112px desktop (`Section`).
+- **Columns:** four equal columns inside the container (two on phones), drawn as faint lines by `GridLines`. The hero photo, award strip, skills, about facts and contact form all start on one of these lines. Inside the build log, rows use 12 columns.
+- **Boxes:** outlined boxes mark awards (`AwardStamps`). Stacks are a plain line of text (`StackTags`), and header tools have no outline.
 - **Motion:** one curve, `--ease-out: cubic-bezier(0.22, 1, 0.36, 1)`; `--duration-fast` 200ms, `--duration-base` 400ms, `--duration-slow` 600ms, `--stagger` 50ms. Transform and opacity only.
 - **Theme:** `data-theme` on `<html>` (dark default, stored choice applied before paint by `lib/theme.ts`). Any subtree can set `data-theme` to scope a theme.
 
 ## Primitives
 
-`Button` / `ButtonLink` (primary, secondary, ghost; md, lg), `Tag` (stack, award), `Card` + `CardBody`, `BrowserFrame`, `Container`, `Section` + `SectionHeading`, `ThemeToggle`.
+`Button` / `ButtonLink` (primary, secondary, ghost; md, lg), `Tag` (stack, award), `Card` + `CardBody`, `BrowserFrame`, `Container`, `GridLines`, `Section` + `SectionHeading`, `ThemeToggle`.

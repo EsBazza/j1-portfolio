@@ -1,0 +1,22 @@
+## The problem
+
+Space agencies publish thousands of pictures, but a picture alone doesn't show where the camera was, which way it was pointing, or how small a patch of sky it covered.
+
+## What I built
+
+Astraeya is a 3D replay of how real space photos were taken. Pick a picture and the scene shows the spacecraft, turns to what it was looking at, and ends on the real photo, placed where it sits on the sky.
+
+- **Earth:** photos of the whole planet from the DSCOVR spacecraft, 1.5 million km away, browsable by date since 2015.
+- **Hubble and Webb:** 44 curated Hubble pictures and 33 from James Webb, plus a search across ESA's pictures. Some Webb pictures can be compared with Hubble's view of the same object.
+- **Archive:** Hubble Legacy Archive images of a target, each at its own time and pointing.
+- **Planets:** the Sun, Moon and planets as a telescope would show them, from a chosen place and time.
+- **Live:** where Hubble is right now, and when it next passes over you.
+- **Quiz:** see a Hubble picture, then find where it sits on the sky.
+
+## How it works
+
+Each source is its own module that returns the same kind of observation: a time, a spacecraft position and a pointing. The Three.js scene only reads that observation, so adding a mission means adding a folder and one line in a list.
+
+Observation times come from the MAST archive, Webb's position from NASA's JPL Horizons, and Hubble's orbit from CelesTrak, worked out in the browser with satellite.js. Small serverless functions fetch and cache the outside data, so a slow archive doesn't block a replay.
+
+When something is estimated, the page says so. Hubble's current orbit data can't give its exact position years ago, so older replays are labelled approximate.

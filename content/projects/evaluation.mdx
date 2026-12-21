@@ -2,16 +2,17 @@
 
 Faculty evaluations only work if students trust that their answers stay anonymous, and if each department can see its own results without seeing everyone else's. A shared spreadsheet or a generic form tool can't promise either.
 
-## What I built
+## What we built
 
 evalUAte is a university-wide evaluation platform for the University of the Assumption that collects, protects and analyses student evaluations of faculty.
 
 - **Four access tiers.** Students sign in with their `@ua.edu.ph` Google account and see the form for their level. Faculty see their own results. Department sub-administrators see only their department, and system administrators manage templates, departments, roles and the portal itself.
-- **Anonymous by design.** Each evaluation is encrypted with AES-GCM using its own initialisation vector and auth tag. An HMAC of the student's identity blocks duplicate submissions without ever storing who wrote which answers.
-- **Tamper-evident audit log.** Role changes and configuration edits are written as AES-256-GCM ciphertext, so database edits can't quietly hide administrative actions.
-- **Faculty analytics.** Composite scores, cluster averages, radar, section and trend charts, plus Gemini-written narrative summaries of the written comments.
-- **Exports.** Multi-page PDF reports of the dashboards and CSV exports of ratings, attendance and audit logs.
+- **Anonymous by design.** Answers are saved without the student's name or email. A separate receipt records only that a student has evaluated a class, which blocks duplicates, and the saved date is blurred so the two can't be matched by time.
+- **Encrypted audit log.** The details of role changes and configuration edits are stored as AES-256-GCM ciphertext, so an altered entry no longer decrypts.
+- **Irregular students.** They upload a photo of their class schedule, AI reads it, and an administrator approves the classes they can evaluate.
+- **Faculty analytics.** Composite scores, cluster averages, radar, section and trend charts, plus AI-written summaries of the written comments.
+- **Exports.** Multi-page PDF reports of the dashboards and CSV and Excel exports.
 
 ## How it works
 
-The Next.js App Router app uses Auth.js for domain-locked Google OAuth and admin credentials, Prisma over PostgreSQL for departments, templates, sections and evaluations, and server actions for every mutation. Encryption happens before anything is written, so the database only ever holds ciphertext for responses. Score caches are computed on demand and marked stale when new evaluations arrive, and PDF reports are compiled in the browser from the live dashboard.
+The Next.js App Router app uses Auth.js for domain-locked Google sign-in and admin credentials, Prisma over PostgreSQL on Neon, and server actions for every change. Each request checks the person's role in the database, so removing an admin takes effect immediately. Summaries go to DeepSeek first, with Gemini as the backup when it is busy or unavailable. Scores are cached and marked stale when new evaluations arrive.

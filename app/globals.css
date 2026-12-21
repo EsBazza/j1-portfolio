@@ -76,13 +76,13 @@
   --default-transition-timing-function: var(--ease-out);
   --default-transition-duration: 200ms;
 
-  --text-label: 0.75rem;
+  --text-label: 0.8125rem;
   --text-label--line-height: 1.4;
-  --text-label--letter-spacing: 0.02em;
+  --text-label--letter-spacing: 0;
   --text-hero: clamp(3rem, 8.5vw, 7.5rem);
   --text-hero--line-height: 0.9;
   --text-hero--letter-spacing: -0.04em;
-  --text-display: clamp(2rem, 4vw, 3rem);
+  --text-display: clamp(2.25rem, 4.5vw, 3.75rem);
   --text-display--line-height: 1;
   --text-display--letter-spacing: -0.03em;
   --text-title: clamp(1.75rem, 3vw, 2.5rem);
@@ -103,14 +103,19 @@
   letter-spacing: var(--text-label--letter-spacing);
 }
 
-/* Faint 12-column grid lines behind a section. */
+/* Faint column lines, one at the right of each column. Two columns on phones and four from lg up, the same
+   columns the award strip, skills and about facts sit on. */
 @utility bg-grid {
   background-image: linear-gradient(
-    to right,
+    to left,
     var(--grid-line) 1px,
     transparent 1px
   );
-  background-size: calc(100% / 12) 100%;
+  background-size: 50% 100%;
+
+  @variant lg {
+    background-size: 25% 100%;
+  }
 }
 
 @layer base {
@@ -211,38 +216,6 @@
   to {
     opacity: 1;
     transform: none;
-  }
-}
-
-/* Cards: a soft accent spotlight that follows the cursor (transform only). */
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  [data-spotlight] {
-    isolation: isolate;
-  }
-
-  [data-spotlight]::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    top: 0;
-    left: 0;
-    width: 22rem;
-    height: 22rem;
-    margin: -11rem 0 0 -11rem;
-    border-radius: 9999px;
-    background: radial-gradient(
-      circle,
-      color-mix(in oklab, var(--fg) 7%, transparent),
-      transparent 70%
-    );
-    transform: translate(var(--sx, -999px), var(--sy, -999px));
-    opacity: 0;
-    transition: opacity var(--duration-fast) var(--ease-out);
-    pointer-events: none;
-  }
-
-  [data-spotlight]:hover::before {
-    opacity: 1;
   }
 }
 
@@ -469,8 +442,10 @@ html[data-view="brief"] [data-brief="tight"] {
 .pet-bed {
   left: 50%;
   bottom: calc(100% - 0.13em);
-  width: max(2.6rem, 0.44em);
-  margin-left: calc(max(2.6rem, 0.44em) * -0.5 + 0.03em);
+  /* Grows with the title up to a point, so it stays small beside it. */
+  --bed: clamp(2.6rem, 0.44em, 5.75rem);
+  width: var(--bed);
+  margin-left: calc(var(--bed) * -0.5 + 0.03em);
   transform-origin: 50% 100%;
 }
 html:not([data-pet="cat"]) .pet-bed [data-species="cat"],

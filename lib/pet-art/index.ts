@@ -33,7 +33,18 @@ export type ClipName =
   | "groom"
   | "crouch"
   | "pounce"
-  | "surprised";
+  | "surprised"
+  | "squint"
+  | "fall"
+  | "dangle"
+  | "peek"
+  | "petted"
+  | "trick"
+  | "refuse"
+  | "crash"
+  | "backRun"
+  | "backJump"
+  | "backSlide";
 
 /** Frames played in order; `fps` is ignored for gaits, which follow speed. */
 export type Clip = {
@@ -107,6 +118,13 @@ const SHARED = {
   land: still("land"),
   happy: still("happy"),
   surprised: still("surprised"),
+  squint: still("squint"),
+  fall: still("fall"),
+  dangle: loop(5, "dangle1", "dangle2"),
+  peek: still("peek"),
+  backRun: loop(12, "back1", "back2", "back3", "back4"),
+  backJump: still("backJump"),
+  backSlide: still("backSlide"),
 } satisfies Partial<Record<ClipName, Clip>>;
 
 const isDogFrame = (name: string): name is DogFrameName => name in DOG_POSES;
@@ -130,6 +148,10 @@ const dog: PetArt = {
     groom: loop(6, "pant1", "pant2"),
     crouch: still("stretch"),
     pounce: still("jump"),
+    petted: loop(5, "belly1", "belly2"),
+    trick: { frames: ["shake", "highFive"], fps: 1.6, loop: true },
+    refuse: still("tilt"),
+    crash: still("belly1"),
   },
 };
 
@@ -154,6 +176,10 @@ const cat: PetArt = {
     groom: loop(3, "groom1", "groom2"),
     crouch: loop(10, "crouch1", "crouch2"),
     pounce: still("pounce"),
+    petted: loop(4, "knead1", "knead2"),
+    trick: { frames: ["bat1", "highFive"], fps: 1.6, loop: true },
+    refuse: still("refuse"),
+    crash: still("surprised"),
   },
 };
 

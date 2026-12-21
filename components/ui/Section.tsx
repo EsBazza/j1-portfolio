@@ -1,8 +1,9 @@
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { Container } from "./Container";
+import { GridLines } from "./GridLines";
 
-/** A page section on the shared vertical rhythm, with optional grid lines. */
+/** A page section on the shared vertical rhythm, with optional column lines. */
 export function Section({
   grid = false,
   className,
@@ -11,15 +12,16 @@ export function Section({
 }: ComponentProps<"section"> & { grid?: boolean }) {
   return (
     <section
-      className={cn("py-20 md:py-32", grid && "bg-grid", className)}
+      className={cn("py-20 md:py-28", grid && "relative isolate", className)}
       {...props}
     >
+      {grid ? <GridLines /> : null}
       <Container>{children}</Container>
     </section>
   );
 }
 
-/** Mono eyebrow over a display heading; pass `id` for aria-labelledby. */
+/** Display heading with an optional mono eyebrow; pass `id` for aria-labelledby. */
 export function SectionHeading({
   id,
   eyebrow,

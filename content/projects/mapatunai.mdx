@@ -4,19 +4,20 @@ A road or bridge can be fully paid for on paper and still be bare dirt on the gr
 
 ## What we built
 
-MapaTunAI ("Mapping What's Real") is a civic transparency platform that tests every public works project against **three layers of evidence**:
+MapaTunAI ("Mapping what's real") puts every DPWH public works contract next to **three layers of evidence**:
 
-- **What the government claims.** DPWH project records: contract amounts, reported completion, source of funds and official inspection updates.
-- **What citizens experience.** Ground-level reports and ratings from community members, verified with phone OTP and geotagged site photos to keep out spam.
-- **What satellites prove.** ESRI Wayback before-and-after imagery and 360° Google Street View, so anyone can see whether a project was actually built.
+- **What the government records.** Contract amounts, reported progress, dates and status, from DPWH's public data.
+- **What residents see.** Reports with photos from people near the site, confirmed with a code sent by email.
+- **What satellites show.** Esri Wayback photos of the same spot before the work and today, plus a link to Google Street View.
 
 On top of that:
 
-- **A national map** of more than 240,000 public works contracts across 18 regions, clustered on satellite, dark and terrain layers, with region filters, search and a "near me" view.
-- **Regional anomaly risk ratings** that show how many projects in each region are flagged.
-- **A contractor accountability registry** that ranks contractors by award value, completion rate and overdue projects, and shows joint-venture patterns.
-- **An AI audit:** Gemini cross-checks a project's records, satellite imagery and citizen reports to flag irregularities.
+- **A national map** of more than 269,000 contracts, grouped into clusters, with street, satellite and terrain views, region filters, search and a "near me" button.
+- **Warning signs** worked out from fixed rules, such as a project that is long overdue to start, or barely moving after 18 months. The site is clear that a warning sign is a reason to look closer, not proof of wrongdoing.
+- **A contractor list** showing how much each company won, how many projects it has and how many were cancelled, with joint ventures counted for each partner.
+- **AI help:** Gemini explains a project in plain language, compares its before and after satellite photos, and answers typed questions from the project's record.
+- **English and Filipino** versions of every page.
 
 ## How it works
 
-DPWH project data, PSA regions and provinces, contractors and citizen reports live in PostgreSQL on Supabase, accessed through Prisma and served by a 26-endpoint Next.js API. The front end renders the map with Mapbox GL, pulls historical imagery from ESRI Wayback, and embeds Street View for on-the-ground checks. Gemini runs the audit, comparing what each layer says about the same project.
+Project records, contractors and reports live in PostgreSQL on Neon, accessed through Prisma and served by a 26-endpoint Next.js API. Mapbox GL draws the map. Photos from residents are stored privately, and the public copy has its location data removed. The address behind a report is kept only as a keyed hash, and rate limits and bot checks run before any code is emailed.

@@ -38,7 +38,7 @@ export function ProjectCover({
           height={project.cover.height}
           sizes={sizes}
           preload={preload}
-          className="aspect-[16/10] w-full object-cover object-top"
+          className="aspect-[16/10] w-full object-cover object-left-top"
         />
       ) : (
         <div className="relative flex aspect-[16/10] flex-col justify-between overflow-hidden bg-grid p-5 sm:p-8">

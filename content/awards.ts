@@ -81,6 +81,7 @@ export const announcement = announcementSchema.parse({
   label: "New",
   text: "1st Runner-Up at EDUtech Asia 2026, Singapore",
   href: "/projects/heritech",
+  photo: photos.edutechMarinaBay,
 });
 
 type AwardStripItem = {
@@ -90,6 +91,8 @@ type AwardStripItem = {
   value: number;
   /** Field size, shown as "of 285 teams". */
   of?: number;
+  /** Slug of the project that earned it; the item links to its log row. */
+  project: string;
 };
 
 /** The four results on the home page award strip. Juno's only international
@@ -101,18 +104,27 @@ export const awardStrip: readonly AwardStripItem[] = [
     rank: "#",
     value: 2,
     of: 285,
+    project: "heritech",
   },
-  { label: "Hackathon winner", event: "RAITE 2026", rank: "#", value: 1 },
+  {
+    label: "Hackathon winner",
+    event: "RAITE 2026",
+    rank: "#",
+    value: 1,
+    project: "proctor-ai",
+  },
   {
     label: "Can You HackIT",
     event: "IBPAP Challenge",
     rank: "Top ",
     value: 3,
+    project: "mapatunai",
   },
   {
     label: "Regional round",
     event: "Philippine Startup Challenge XI",
     rank: "Top ",
     value: 20,
+    project: "proctor-ai",
   },
 ];

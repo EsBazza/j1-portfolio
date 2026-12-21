@@ -1,25 +1,26 @@
 ## The problem
 
-Sometimes a line from a film says it better. Reel To You turns a movie quote into a message left for someone: "a time capsule of movie quotes, addressed to someone, public forever."
+Sometimes a line from a film says it better. Reel To You turns a movie line into a letter for someone, which they find by searching their own name.
 
 ## What I built
 
-A mobile-first time capsule with no accounts:
+A mobile-first site with no accounts:
 
-1. Search for a movie with TMDB.
-2. Pick a curated quote, or write your own.
-3. Optionally attach a short clip.
-4. Add a dedication and the recipient's name, and get a direct link to share.
+1. Search for a movie, or start from what you want to say, such as "I miss you" or "Thank you".
+2. Pick a line, or write your own.
+3. Choose a scene from the film or a short clip.
+4. Add a note and the person's name, then share the link or a Story-sized image.
 
-Anyone can type a name and read every message ever left for it, newest first, with infinite scroll, like a public guestbook indexed by name. Each entry also has its own share page and a generated social preview image.
+Anyone can type a name and read the letters left for it, newest first. Each letter also has its own page and a generated preview image.
 
 ## How it works
 
-Because entries are permanent and searchable, moderation was built in from the start:
+Letters are public and searchable, so safety was built in:
 
-- **Server-only writes.** The public can read only visible entries in Supabase Postgres; every write goes through an API route with the secret key.
-- **Profanity checks** on the name, dedication and custom quote at submit time.
-- **Community reports:** an entry is hidden automatically after three reports.
-- **Privacy-safe rate limiting:** Upstash Redis allows three submissions per ten minutes, keyed by a hashed IP; raw IPs are never stored.
+- **Delete links.** The sender gets a private link that deletes the letter. Only a hash of its key is stored.
+- **"This is about me."** The person named can hide a letter at once.
+- **Community reports.** A letter is hidden after three separate reports.
+- **Profanity checks** on what people write.
+- **Private rate limits.** Three letters per ten minutes, counted by a salted hash, so raw IP addresses are never stored.
 
-Names are normalised so a search matches however they were typed, and the feed uses keyset pagination so it stays correct as new entries arrive.
+The app runs on Next.js with PostgreSQL on Neon. Movies and stills come from TMDB and clips from KLIPY. Lines come from a curated list and Wikiquote, and are saved so each film is looked up rarely. Lists load a page at a time from the last letter shown, so they stay correct as new letters arrive.

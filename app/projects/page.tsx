@@ -32,7 +32,6 @@ export default async function ProjectsPage({
         <BackLink href="/#projects" from={["/"]}>
           Back to build log
         </BackLink>
-        <p className="caption text-faint">Index · {projects.length} projects</p>
         <h1 className="font-display text-hero font-semibold">Projects</h1>
       </header>
       <ProjectIndex filter={isProjectFilter(tag) ? tag : "all"} />
@@ -48,8 +47,11 @@ function ProjectIndex({ filter }: { filter: ProjectFilter }) {
 
   return (
     <>
-      <nav aria-label="Filter projects" className="flex flex-col gap-3">
-        <ul className="flex flex-wrap gap-2">
+      <nav
+        aria-label="Filter projects"
+        className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-b border-line pb-5"
+      >
+        <ul className="flex flex-wrap gap-1 max-sm:-mx-1">
           {projectFilters.map((f) => {
             const active = f.value === filter;
             return (
@@ -62,10 +64,10 @@ function ProjectIndex({ filter }: { filter: ProjectFilter }) {
                   transitionTypes={["filter"]}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "inline-flex min-h-11 items-center rounded-full border px-4 caption",
+                    "inline-flex min-h-11 items-center rounded-full px-4 text-sm font-medium",
                     active
-                      ? "border-accent bg-accent text-on-accent"
-                      : "border-line-strong text-muted hover:border-fg hover:text-fg",
+                      ? "bg-fg text-bg"
+                      : "text-muted hover:bg-fg/8 hover:text-fg",
                   )}
                 >
                   {f.label}
@@ -79,7 +81,7 @@ function ProjectIndex({ filter }: { filter: ProjectFilter }) {
         </p>
       </nav>
 
-      <ul className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+      <ul className="grid gap-x-8 gap-y-14 md:grid-cols-2 md:gap-y-16">
         {shown.map((project, i) => (
           // List identity: cards fade in/out and glide when the filter changes.
           <ViewTransition

@@ -36,6 +36,8 @@ const WHITE: Tones = { L: "w", M: "w", S: "W" };
 const FAR_WHITE: Tones = { L: "W", M: "W", S: "W" };
 const EAR: Tones = { L: "e", M: "e", S: "E" };
 const BONE: Tones = { L: "B", M: "B", S: "D" };
+const TAIL: Tones = { L: "L", M: "L", S: "b" };
+const TAIL_EDGE: Tones = { L: "s", M: "s", S: "s" };
 const SEAM = { L: "s", b: "s", w: "W", e: "E" } as const;
 
 type Eyes = "open" | "closed" | "happy" | "wide" | "squint";
@@ -299,6 +301,62 @@ function belly(wiggle: number): Shape[] {
   ];
 }
 
+type BackOpts = {
+  /** Hind leg lengths, left and right: short is lifted, long is planted. */
+  legs?: readonly [number, number];
+  /** Swings the legs outwards, radians. */
+  splay?: number;
+  bob?: number;
+  tail?: number;
+  /** Ears lift away from the head, radians. */
+  ear?: number;
+};
+
+/** Pale with a dark edge and a white tip, so it reads against the body. */
+function backTail(x: number, y: number, angle: number, length: number) {
+  const end = limbEnd(x, y, angle, length);
+  return [
+    limb(x, y, angle, length, 2.1, TAIL_EDGE),
+    limb(x, y, angle, length, 1.2, TAIL),
+    ellipse(end.x, end.y, 1.5, 1.5, WHITE),
+  ];
+}
+
+/** Seen from behind, running into the screen (the game). */
+function back(o: BackOpts = {}): Shape[] {
+  const [l, r] = o.legs ?? [5, 5];
+  const b = o.bob ?? 0;
+  const e = o.ear ?? 0;
+  const splay = o.splay ?? 0;
+  return [
+    ...leg(13.6, 18 + b, -0.1, 5, false),
+    ...leg(18.4, 18 + b, 0.1, 5, false),
+    ellipse(16, 7.4 + b, 6, 5.4, FUR),
+    ellipse(10.4 - e * 2, 8.4 + b - e * 2, 2, 4.2, EAR, 0.25 + e),
+    ellipse(21.6 + e * 2, 8.4 + b - e * 2, 2, 4.2, EAR, -0.25 - e),
+    ellipse(16, 16 + b, 6.4, 5.8, FUR),
+    pixels(
+      Array.from({ length: 9 }, (_, i) => [12 + i, 11 + b] as const),
+      "c",
+    ),
+    ...leg(12.2, 18.4 + b, -splay, l, true),
+    ...leg(19.8, 18.4 + b, splay, r, true),
+    ...backTail(16, 17.4 + b, Math.PI + (o.tail ?? 0), 6),
+  ];
+}
+
+function backSlide(): Shape[] {
+  return [
+    ...leg(11, 20.4, -1.3, 5, true),
+    ...leg(21, 20.4, 1.3, 5, true),
+    ellipse(16, 16.6, 5.8, 4.4, FUR),
+    ellipse(10, 17.6, 2, 3.8, EAR, 0.5),
+    ellipse(22, 17.6, 2, 3.8, EAR, -0.5),
+    ellipse(16, 21, 7.4, 3.6, FUR),
+    ...backTail(16, 21, Math.PI - 0.7, 5),
+  ];
+}
+
 // --------------------------------------------------------------- frames
 
 const RUN = [
@@ -388,6 +446,39 @@ export const DOG_POSES = {
   carryRun4: () => run(3, true),
   pant1: () => sit({ head: { mouth: "tongue" } }),
   pant2: () => sit({ head: { mouth: "pant" } }),
+  fall: () =>
+    stand({
+      legs: [-0.5, -0.3, 0.3, 0.5],
+      legLen: 6.4,
+      bob: -1,
+      tail: -3,
+      head: { eyes: "wide", ear: -0.9 },
+    }),
+  dangle1: () =>
+    stand({
+      legs: [0.12, -0.12, 0.12, -0.12],
+      legLen: 7,
+      bob: -1.4,
+      tail: -0.9,
+      head: { eyes: "wide", ear: 0.1 },
+    }),
+  dangle2: () =>
+    stand({
+      legs: [-0.2, 0.2, -0.2, 0.2],
+      legLen: 7,
+      bob: -1.4,
+      tail: -1.2,
+      head: { eyes: "wide", ear: 0.1 },
+    }),
+  peek: () =>
+    stand({ front: 1.4, head: { dx: 1.6, dy: 4.6, tilt: 0.5, ear: -0.35 } }),
+  back1: () => back({ legs: [5.6, 2.6], tail: 0.5 }),
+  back2: () => back({ legs: [4, 4], bob: -1, tail: 0.15, ear: 0.35 }),
+  back3: () => back({ legs: [2.6, 5.6], tail: -0.5 }),
+  back4: () => back({ legs: [4, 4], bob: -1, tail: -0.15, ear: 0.35 }),
+  backJump: () =>
+    back({ legs: [3.6, 3.6], splay: 0.6, bob: -1.4, ear: 0.7, tail: 0.2 }),
+  backSlide: () => backSlide(),
 } satisfies Record<string, () => Shape[]>;
 
 export type DogFrameName = keyof typeof DOG_POSES;

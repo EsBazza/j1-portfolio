@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Geist, JetBrains_Mono } from "next/font/google";
 import { profile } from "@/content/profile";
+import { projects } from "@/content/projects";
 import { siteUrl } from "@/lib/site";
 import { THEME_COLORS, themeScript } from "@/lib/theme";
 import { Footer } from "@/components/layout/Footer";
@@ -32,7 +33,7 @@ const mono = JetBrains_Mono({
 });
 
 const title = `${profile.shortName} — ${profile.role}`;
-const description = `Portfolio of ${profile.name}: ${profile.pitch.replace(/^I /, "a developer who ")}`;
+const description = `Portfolio of ${profile.name}. ${profile.pitch}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -55,6 +56,15 @@ export const viewport: Viewport = {
   themeColor: THEME_COLORS.dark,
 };
 
+/** Billboards along the road in the pet's game. */
+const gameSigns = [...projects]
+  .sort((a, b) => a.order - b.order)
+  .map((p) => ({
+    title: p.title,
+    award: p.awards[0]?.title,
+    event: p.awards[0]?.event,
+  }));
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
@@ -75,7 +85,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <div aria-hidden="true" className="scroll-progress print:hidden" />
         <RouteTracker />
-        <PetLayer />
+        <PetLayer signs={gameSigns} />
         <Header />
         <main id="main" tabIndex={-1} className="flex-1 outline-none">
           {children}

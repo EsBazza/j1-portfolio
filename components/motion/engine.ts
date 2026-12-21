@@ -136,22 +136,17 @@ export function initMotion(root: HTMLElement) {
           });
       });
 
-    // Big wordmarks reveal letter by letter.
+    // The footer wordmark rises letter by letter out of its own box.
     document
       .querySelectorAll<HTMLElement>("[data-split-chars]")
       .forEach((el) => {
         if (!isShown(el)) return;
-        SplitText.create(el, {
-          type: "chars",
-          mask: "chars",
-          onSplit: (self) =>
-            gsap.from(self.chars, {
-              yPercent: 100,
-              duration: 0.6,
-              ease: EASE,
-              stagger: 0.05,
-              scrollTrigger: { trigger: el, start: "top 95%", once: true },
-            }),
+        gsap.from(el.querySelectorAll("[data-char]"), {
+          yPercent: 100,
+          duration: 0.6,
+          ease: EASE,
+          stagger: 0.05,
+          scrollTrigger: { trigger: el, start: "top 95%", once: true },
         });
       });
 
