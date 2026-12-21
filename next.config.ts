@@ -7,6 +7,8 @@ const nextConfig: NextConfig = {
   pageExtensions: ["ts", "tsx", "md", "mdx"],
   images: {
     formats: ["image/avif", "image/webp"],
+    // The default (75) visibly softens faces and small text in photos.
+    qualities: [85],
   },
   env: {
     // Shown as "Last updated" in the footer and used by the sitemap.
